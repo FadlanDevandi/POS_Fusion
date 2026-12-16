@@ -62,7 +62,7 @@ body {
             rgba(255, 255, 255, 0.72),
             rgba(255, 255, 255, 0.82)
         ),
-        url('<?= base_url('image/bgmain.jpeg') ?>')
+        url('<?= base_url('public/image/bgmain.jpeg') ?>')
         center center / cover no-repeat fixed;
 
     color: var(--pos-text);
@@ -329,6 +329,80 @@ a:not(.btn):hover {
 
     .table-responsive {
         overflow-x: auto;
+    }
+}
+
+/* RESPONSIVE ANDROID */
+@media (max-width: 767.98px) {
+
+    body {
+        font-size: 14px;
+        background-attachment: scroll;
+        background-position: center;
+    }
+
+    main.container-fluid {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .navbar-pos .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .navbar-pos .navbar-nav {
+        gap: 0 !important;
+    }
+
+    .navbar-pos .nav-link {
+        padding: 10px 12px;
+    }
+
+    .navbar-pos .d-flex.align-items-center {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+
+    .card-header,
+    .card-body {
+        padding: 12px;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        min-width: 600px;
+    }
+
+    h1, h2, h3, h4, h5 {
+        font-size: 1rem;
+    }
+
+    .btn {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    main.container-fluid {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .navbar-pos {
+        margin-bottom: 12px !important;
+    }
+
+    .card-body {
+        padding: 10px;
     }
 }
 
