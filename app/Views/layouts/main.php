@@ -71,8 +71,8 @@ $isMenuActive = static function (
         /* BACKGROUND UTAMA */
         background-image:
             linear-gradient(
-                rgba(0, 0, 0, .68),
-                rgba(0, 0, 0, .68)
+                rgba(0, 0, 0, .82),
+                rgba(0, 0, 0, .82)
             ),
             url("<?= base_url('image/bgmain.jpeg') ?>");
 
