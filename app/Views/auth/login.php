@@ -24,8 +24,14 @@
             box-sizing: border-box;
         }
 
+        html,
         body {
+            width: 100%;
+            min-height: 100%;
             margin: 0;
+        }
+
+        body {
             font-family: 'Segoe UI', Arial, sans-serif;
             color: var(--black);
             background: #171717;
@@ -33,35 +39,48 @@
 
         /* BACKGROUND LOGIN */
         .login-page {
+            position: relative;
+            width: 100%;
             min-height: 100vh;
+            min-height: 100svh;
+
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
 
-            background-image:
+            padding: 24px;
+            overflow: hidden;
+
+            background:
                 linear-gradient(
-                    rgba(0, 0, 0, 0.15),
-                    rgba(0, 0, 0, 0.25)
+                    rgba(0, 0, 0, 0.48),
+                    rgba(0, 0, 0, 0.48)
                 ),
                 url('<?= base_url('image/bglogin.jpeg') ?>');
 
-            /* Seluruh gambar terlihat tanpa terpotong */
-            background-size: contain;
+            /* Gambar memenuhi seluruh halaman */
+            background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
-            background-color: #171717;
         }
 
         /* LOGIN CARD */
         .login-card {
+            position: relative;
+            z-index: 2;
+
             width: 100%;
             max-width: 420px;
+
             padding: 38px;
-            background: var(--white);
-            border: 1px solid var(--border);
+
+            background: #FFFFFF;
+            border: 1px solid rgba(255,255,255,.8);
             border-radius: 17px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,.30),
+                0 5px 15px rgba(0,0,0,.12);
         }
 
         /* BRAND */
@@ -134,7 +153,7 @@
 
         .form-control:focus {
             border-color: var(--gray-dark);
-            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 0 0 3px rgba(0,0,0,.08);
         }
 
         /* PASSWORD */
@@ -146,12 +165,12 @@
             border: 1px solid #D4D4D4;
             border-radius: 8px;
             overflow: hidden;
-            background: white;
+            background: #FFFFFF;
         }
 
         .password-group:focus-within {
             border-color: var(--gray-dark);
-            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 0 0 3px rgba(0,0,0,.08);
         }
 
         .password-group .form-control {
@@ -204,10 +223,6 @@
 
         .password-display span {
             flex: 0 0 auto;
-        }
-
-        .password-display .masked,
-        .password-display .visible-char {
             color: var(--black);
         }
 
@@ -219,12 +234,13 @@
             width: 46px;
             flex: 0 0 46px;
             border: none;
-            background: white;
+            background: #FFFFFF;
             color: var(--gray);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: 0.2s;
+            transition: .2s;
+            cursor: pointer;
         }
 
         .toggle-password:hover {
@@ -244,18 +260,18 @@
             background: var(--black);
             border: 1px solid var(--black);
             border-radius: 8px;
-            color: white;
+            color: #FFFFFF;
             font-size: 14px;
             font-weight: 600;
-            transition: all 0.2s ease;
+            transition: all .2s ease;
         }
 
         .btn-login:hover {
             background: var(--gray-dark);
             border-color: var(--gray-dark);
-            color: white;
+            color: #FFFFFF;
             transform: translateY(-1px);
-            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 5px 14px rgba(0,0,0,.12);
         }
 
         .btn-login:active {
@@ -277,7 +293,7 @@
             color: var(--gray-light);
         }
 
-        /* RESPONSIVE */
+        /* TABLET */
         @media (max-width: 768px) {
             .login-card {
                 max-width: 400px;
@@ -285,10 +301,11 @@
             }
         }
 
+        /* MOBILE */
         @media (max-width: 480px) {
             .login-page {
                 padding: 18px;
-                background-attachment: scroll;
+                background-position: center center;
             }
 
             .login-card {
@@ -316,6 +333,7 @@
 <body>
 
 <div class="login-page">
+
     <div class="login-card">
 
         <!-- BRAND -->
@@ -436,11 +454,13 @@
         </div>
 
     </div>
+
 </div>
 
 <!-- PASSWORD SCRIPT -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+
     const passwordInput = document.getElementById('passwordInput');
     const passwordDisplay = document.getElementById('passwordDisplay');
     const toggleBtn = document.getElementById('togglePasswordBtn');
@@ -485,9 +505,12 @@ document.addEventListener('DOMContentLoaded', function () {
         iconEyeClosed.classList.toggle('d-none', !visible);
 
         toggleBtn.setAttribute('aria-pressed', String(visible));
+
         toggleBtn.setAttribute(
             'aria-label',
-            visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
+            visible
+                ? 'Sembunyikan kata sandi'
+                : 'Tampilkan kata sandi'
         );
     }
 
@@ -498,6 +521,7 @@ document.addEventListener('DOMContentLoaded', function () {
         visibleIndex = -1;
 
         passwordInput.type = 'password';
+
         updateEyeIcon(false);
         renderPassword();
     }
@@ -509,11 +533,13 @@ document.addEventListener('DOMContentLoaded', function () {
         visibleIndex = -1;
 
         passwordInput.type = 'text';
+
         updateEyeIcon(true);
         renderPassword();
     }
 
     passwordInput.addEventListener('input', function (event) {
+
         if (manualVisible) return;
 
         clearTimeout(hideTimer);
@@ -539,6 +565,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     toggleBtn.addEventListener('click', function () {
+
         if (manualVisible) {
             hidePassword();
         } else {
@@ -555,6 +582,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // KONDISI AWAL
     passwordInput.type = 'password';
     hidePassword();
+
 });
 </script>
 

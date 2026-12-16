@@ -46,17 +46,11 @@ $isMenuActive = static function (
 
     <style>
     :root {
-        --pos-black: #171717;
-        --pos-dark: #262626;
-        --pos-gray: #525252;
-        --pos-muted: #737373;
-        --pos-white: #ffffff;
-        --pos-border: #e5e5e5;
-
-        --pos-primary: #404040;
-        --pos-primary-dark: #262626;
-
-        --pos-shadow: 0 5px 18px rgba(0,0,0,.13);
+        --black: #171717;
+        --dark: #262626;
+        --gray: #737373;
+        --border: #E5E5E5;
+        --white: #FFFFFF;
     }
 
     * {
@@ -70,30 +64,23 @@ $isMenuActive = static function (
     body {
         min-height: 100vh;
         margin: 0;
-        color: var(--pos-black);
         font-family: "Segoe UI", Arial, sans-serif;
         font-size: .925rem;
-        background: #171717;
-    }
+        color: var(--white);
 
-    /* BACKGROUND IMAGE */
-    body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-
+        /* BACKGROUND UTAMA */
         background-image:
             linear-gradient(
-                rgba(0, 0, 0, .50),
-                rgba(0, 0, 0, .50)
+                rgba(0, 0, 0, .68),
+                rgba(0, 0, 0, .68)
             ),
             url("<?= base_url('image/bgmain.jpeg') ?>");
 
         background-position: center center;
         background-size: cover;
         background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-color: #171717;
     }
 
     main {
@@ -102,30 +89,29 @@ $isMenuActive = static function (
 
     /* NAVBAR */
     .navbar-pos {
-        background: rgba(23, 23, 23, .97);
-        border-bottom: 1px solid rgba(255,255,255,.10);
-        box-shadow: 0 4px 18px rgba(0,0,0,.25);
+        background: rgba(20, 20, 20, .97);
+        border-bottom: 1px solid rgba(255,255,255,.1);
+        box-shadow: 0 4px 18px rgba(0,0,0,.3);
     }
 
     .navbar-pos .navbar-brand {
-        color: #fff;
-        letter-spacing: .2px;
         font-size: 1.15rem;
+        letter-spacing: .2px;
     }
 
     .brand-dot {
         width: 9px;
         height: 9px;
         border-radius: 50%;
-        background: #a3a3a3;
+        background: #D4D4D4;
         display: inline-block;
     }
 
     .navbar-pos .nav-link {
-        color: rgba(255,255,255,.76);
+        color: rgba(255,255,255,.78);
         font-size: .85rem;
         font-weight: 500;
-        padding: .5rem .8rem;
+        padding: .55rem .8rem;
         border-radius: 8px;
         transition: .2s ease;
     }
@@ -139,7 +125,6 @@ $isMenuActive = static function (
         color: #171717;
         background: #fff;
         font-weight: 700;
-        box-shadow: 0 2px 8px rgba(0,0,0,.15);
     }
 
     .navbar-pos .navbar-toggler {
@@ -150,49 +135,40 @@ $isMenuActive = static function (
         box-shadow: 0 0 0 .2rem rgba(255,255,255,.15);
     }
 
-    /* USER NAVBAR */
-    .navbar-pos .user-info {
-        color: rgba(255,255,255,.8);
-        font-size: .82rem;
-    }
-
-    /* CARD */
-    .card {
-        background: #fff;
-        border: 1px solid rgba(255,255,255,.8) !important;
-        border-radius: 14px;
-        box-shadow: var(--pos-shadow) !important;
-        overflow: hidden;
-    }
-
-    .card-header {
-        background: #fff;
-        border-bottom: 1px solid var(--pos-border);
-        padding: 1rem 1.2rem;
-        font-weight: 600;
-        color: var(--pos-black);
-    }
-
-    .card-body {
-        padding: 1.2rem;
-    }
-
-    .card-footer {
-        background: #fafafa;
-        border-top: 1px solid var(--pos-border);
-    }
-
-    /* DASHBOARD HEADER */
-    .dashboard-header {
+    /* AREA KONTEN
+       Tidak menggunakan panel putih besar */
+    .main-content {
+        padding: 5px 0 30px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
         color: #fff;
-        background: rgba(23,23,23,.78);
-        border: 1px solid rgba(255,255,255,.16);
-        border-radius: 12px;
+    }
+
+    /* JUDUL DAN TEKS DI LUAR CARD */
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5 {
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .main-content > p,
+    .main-content > .text-muted {
+        color: rgba(255,255,255,.85) !important;
+    }
+
+    /* DASHBOARD HEADER JIKA DIGUNAKAN */
+    .dashboard-header {
+        background: rgba(255,255,255,.96);
+        color: #171717;
         padding: 16px 20px;
+        border-radius: 13px;
         margin-bottom: 18px;
-        box-shadow: 0 5px 18px rgba(0,0,0,.15);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,.7);
+        box-shadow: 0 5px 18px rgba(0,0,0,.18);
     }
 
     .dashboard-header h1,
@@ -200,7 +176,43 @@ $isMenuActive = static function (
     .dashboard-header h3,
     .dashboard-header h4,
     .dashboard-header p {
-        color: #fff;
+        color: #171717;
+    }
+
+    /* CARD */
+    .card {
+        background: #fff;
+        color: #171717;
+        border: 1px solid #E5E5E5 !important;
+        border-radius: 13px;
+        box-shadow: 0 5px 18px rgba(0,0,0,.17) !important;
+        overflow: hidden;
+    }
+
+    .card h1,
+    .card h2,
+    .card h3,
+    .card h4,
+    .card h5,
+    .card p {
+        color: #171717;
+    }
+
+    .card-header {
+        background: #fff;
+        border-bottom: 1px solid #E5E5E5;
+        padding: 1rem 1.2rem;
+        font-weight: 600;
+        color: #171717;
+    }
+
+    .card-body {
+        padding: 1.2rem;
+    }
+
+    .card-footer {
+        background: #FAFAFA;
+        border-top: 1px solid #E5E5E5;
     }
 
     /* BUTTON */
@@ -212,44 +224,44 @@ $isMenuActive = static function (
 
     .btn-primary,
     .btn-success {
-        background: var(--pos-primary);
-        border-color: var(--pos-primary);
+        background: #262626;
+        border-color: #262626;
         color: #fff;
     }
 
     .btn-primary:hover,
     .btn-success:hover {
-        background: var(--pos-primary-dark);
-        border-color: var(--pos-primary-dark);
+        background: #404040;
+        border-color: #404040;
         color: #fff;
     }
 
     .btn-warning {
-        background: #a3a3a3;
-        border-color: #a3a3a3;
+        background: #D4D4D4;
+        border-color: #D4D4D4;
         color: #171717;
     }
 
     .btn-warning:hover {
-        background: #737373;
-        border-color: #737373;
-        color: #fff;
+        background: #A3A3A3;
+        border-color: #A3A3A3;
+        color: #171717;
     }
 
     .btn-outline-primary {
-        color: var(--pos-primary);
-        border-color: var(--pos-primary);
+        color: #404040;
+        border-color: #404040;
     }
 
     .btn-outline-primary:hover {
-        background: var(--pos-primary);
-        border-color: var(--pos-primary);
+        background: #262626;
+        border-color: #262626;
         color: #fff;
     }
 
     /* TABLE */
     .table {
-        color: var(--pos-black);
+        color: #171717;
         vertical-align: middle;
         margin-bottom: 0;
     }
@@ -258,63 +270,63 @@ $isMenuActive = static function (
         font-size: .77rem;
         text-transform: uppercase;
         letter-spacing: .04em;
-        color: var(--pos-muted);
-        background: #f5f5f5;
-        border-bottom: 1px solid var(--pos-border);
+        color: #737373;
+        background: #F5F5F5;
+        border-bottom: 1px solid #E5E5E5;
         padding: .9rem .85rem;
         white-space: nowrap;
     }
 
     .table tbody td {
         padding: .85rem;
-        border-color: var(--pos-border);
+        border-color: #E5E5E5;
     }
 
     .table tbody tr:hover {
-        background: #f7f7f7;
+        background: #F7F7F7;
     }
 
     /* FORM */
     .form-control,
     .form-select {
-        border: 1px solid #dcdcdc;
+        border: 1px solid #D4D4D4;
         border-radius: 8px;
         padding: .65rem .85rem;
-        color: var(--pos-black);
+        color: #171717;
         background-color: #fff;
     }
 
     .form-control:focus,
     .form-select:focus {
-        border-color: var(--pos-primary);
+        border-color: #404040;
         box-shadow: 0 0 0 .2rem rgba(0,0,0,.08);
     }
 
     .form-label {
-        color: var(--pos-black);
+        color: #262626;
         font-weight: 600;
         margin-bottom: .45rem;
     }
 
     .input-group-text {
-        background: #f5f5f5;
-        border-color: #dcdcdc;
-        color: var(--pos-muted);
+        background: #F5F5F5;
+        border-color: #D4D4D4;
+        color: #737373;
     }
 
     /* BADGES */
     .badge.bg-success {
-        background: var(--pos-primary) !important;
+        background: #404040 !important;
     }
 
     .badge.bg-warning {
-        background: #fde8c8 !important;
-        color: #86520f !important;
+        background: #FDE8C8 !important;
+        color: #86520F !important;
     }
 
     .badge.bg-danger {
-        background: #fce8ec !important;
-        color: #b52e49 !important;
+        background: #FCE8EC !important;
+        color: #B52E49 !important;
     }
 
     /* ALERT */
@@ -323,7 +335,7 @@ $isMenuActive = static function (
         border-radius: 10px;
     }
 
-    /* LINKS */
+    /* LINK */
     a {
         transition: color .2s ease;
     }
@@ -348,7 +360,7 @@ $isMenuActive = static function (
             padding-bottom: .8rem;
         }
 
-        .navbar-pos .user-info {
+        .navbar-pos .d-flex.align-items-center {
             padding-top: .8rem;
             border-top: 1px solid rgba(255,255,255,.12);
         }
@@ -358,6 +370,8 @@ $isMenuActive = static function (
     @media (max-width: 767.98px) {
         body {
             font-size: .875rem;
+            background-attachment: scroll;
+            background-position: center center;
         }
 
         main.container-fluid {
@@ -365,30 +379,29 @@ $isMenuActive = static function (
             padding-right: 12px !important;
         }
 
-        .navbar-pos .navbar-brand {
-            font-size: 1rem;
+        .main-content {
+            padding-top: 5px;
         }
 
-        .navbar-pos .navbar-nav {
-            gap: 0 !important;
+        .navbar-pos .navbar-brand {
+            font-size: 1rem;
         }
 
         .navbar-pos .nav-link {
             padding: 10px 12px;
         }
 
-        .navbar-pos .user-info {
+        .navbar-pos .d-flex.align-items-center {
             flex-wrap: wrap;
             gap: 10px;
         }
 
         .dashboard-header {
             padding: 13px;
-            margin-bottom: 14px;
         }
 
         .card {
-            border-radius: 12px;
+            border-radius: 11px;
         }
 
         .card-header,
@@ -408,13 +421,8 @@ $isMenuActive = static function (
         .form-select {
             font-size: 16px;
         }
-
-        body::before {
-            background-attachment: scroll;
-        }
     }
 
-    /* SMALL MOBILE */
     @media (max-width: 575.98px) {
         main.container-fluid {
             padding-left: 10px !important;
@@ -437,9 +445,21 @@ $isMenuActive = static function (
             display: none !important;
         }
 
-        body,
-        body::before {
+        body {
             background: #fff !important;
+            color: #171717 !important;
+        }
+
+        .main-content {
+            color: #171717 !important;
+        }
+
+        .main-content h1,
+        .main-content h2,
+        .main-content h3,
+        .main-content h4,
+        .main-content h5 {
+            color: #171717 !important;
         }
 
         .card {
@@ -574,9 +594,9 @@ $isMenuActive = static function (
 
             </ul>
 
-            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0 user-info">
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
 
-                <span>
+                <span class="text-light small opacity-75">
                     <?= esc($namaUser) ?>
                     <strong class="text-white">(<?= esc($peran) ?>)</strong>
                 </span>
@@ -592,7 +612,9 @@ $isMenuActive = static function (
 </nav>
 
 <main class="container-fluid px-3 px-lg-4 pb-5">
-    <?= $this->renderSection('content') ?>
+    <div class="main-content">
+        <?= $this->renderSection('content') ?>
+    </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
