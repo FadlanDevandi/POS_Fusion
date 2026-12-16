@@ -31,26 +31,25 @@
         }
 
         
-.login-page {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
 
-    background-image:
-        linear-gradient(
+            background-image:
+            linear-gradient(
             rgba(0, 0, 0, 0.15),
             rgba(0, 0, 0, 0.25)
         ),
-        url('<?= base_url('image/bglogin.jpeg') ?>');
+            url('<?= base_url('image/bglogin.jpeg') ?>');
 
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-color: #171717;
-}
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+             background-color: #171717;
+        }
 
 
         .login-card {

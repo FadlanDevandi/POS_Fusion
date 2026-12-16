@@ -1,4 +1,3 @@
-
 <?php
 $path = trim(service('uri')->getPath(), '/');
 $segments = $path === '' ? [] : explode('/', $path);
@@ -59,7 +58,7 @@ $isMenuActive = static function (
         --pos-muted: #737373;
 
         --pos-border: #E5E5E5;
-        --pos-shadow: 0 3px 12px rgba(0,0,0,.06);
+        --pos-shadow: 0 3px 12px rgba(0,0,0,.08);
     }
 
     * {
@@ -71,18 +70,19 @@ $isMenuActive = static function (
     }
 
     body {
-        background:
-            linear-gradient(
-                rgba(0, 0, 0, 0.30),
-                rgba(0, 0, 0, 0.30)
-            ),
-            url('<?= base_url('image/bgmain.jpeg') ?>')
-            center center / cover no-repeat fixed;
-
+        min-height: 100vh;
         color: var(--pos-text);
         font-family: "Segoe UI", Arial, sans-serif;
         font-size: .925rem;
-        min-height: 100vh;
+
+        /* BACKGROUND HITAM 50% */
+        background:
+            linear-gradient(
+                rgba(0, 0, 0, 0.50),
+                rgba(0, 0, 0, 0.50)
+            ),
+            url('<?= base_url('image/bgmain.jpeg') ?>')
+            center center / cover no-repeat fixed;
     }
 
     main {
@@ -98,7 +98,7 @@ $isMenuActive = static function (
         );
 
         border-bottom: 1px solid rgba(255,255,255,.08);
-        box-shadow: 0 4px 18px rgba(0,0,0,.18);
+        box-shadow: 0 4px 18px rgba(0,0,0,.25);
     }
 
     .navbar-pos .navbar-brand {
@@ -143,15 +143,25 @@ $isMenuActive = static function (
         box-shadow: 0 0 0 .2rem rgba(255,255,255,.15);
     }
 
+    /* PEMBUNGKUS SELURUH KONTEN */
+    .main-content {
+        background: rgba(255,255,255,.94);
+        padding: 22px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,.75);
+        box-shadow: 0 8px 28px rgba(0,0,0,.20);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
     /* DASHBOARD HEADER */
     .dashboard-header {
-        background: rgba(255,255,255,.90);
+        background: #FFFFFF;
         padding: 16px 20px;
         border-radius: 12px;
         margin-bottom: 18px;
-        border: 1px solid rgba(255,255,255,.7);
-        box-shadow: 0 3px 12px rgba(0,0,0,.10);
-        backdrop-filter: blur(8px);
+        border: 1px solid #E5E5E5;
+        box-shadow: 0 3px 12px rgba(0,0,0,.08);
     }
 
     .dashboard-header h1,
@@ -164,7 +174,7 @@ $isMenuActive = static function (
 
     /* CARD */
     .card {
-        background: var(--pos-surface);
+        background: #FFFFFF;
         border: 1px solid var(--pos-border) !important;
         border-radius: 14px;
         box-shadow: var(--pos-shadow) !important;
@@ -356,6 +366,11 @@ $isMenuActive = static function (
             padding-right: 12px !important;
         }
 
+        .main-content {
+            padding: 13px;
+            border-radius: 12px;
+        }
+
         .navbar-pos .navbar-brand {
             font-size: 1rem;
         }
@@ -417,6 +432,10 @@ $isMenuActive = static function (
             margin-bottom: 12px !important;
         }
 
+        .main-content {
+            padding: 10px;
+        }
+
         .card-body {
             padding: 10px;
         }
@@ -435,6 +454,13 @@ $isMenuActive = static function (
 
         body {
             background: #fff !important;
+        }
+
+        .main-content {
+            background: #fff !important;
+            box-shadow: none !important;
+            border: none !important;
+            padding: 0;
         }
 
         .card {
@@ -588,7 +614,9 @@ $isMenuActive = static function (
 
 <main class="container-fluid px-3 px-lg-4 pb-5">
 
-    <?= $this->renderSection('content') ?>
+    <div class="main-content">
+        <?= $this->renderSection('content') ?>
+    </div>
 
 </main>
 
