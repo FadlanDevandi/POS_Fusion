@@ -9,6 +9,7 @@ services:
       database.default.database: pos_fusion
       database.default.username: pos_user
       database.default.password: pos_password_4424456
+      DB_PASSWORD: ${DB_PASSWORD}
       database.default.DBDriver: MySQLi
       database.default.port: 3306
     depends_on:
