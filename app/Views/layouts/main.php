@@ -56,13 +56,14 @@ $isMenuActive = static function (string $targetSeg1, ?string $targetSeg2 = null)
     box-sizing: border-box;
 }
 
+
 body {
     background:
         linear-gradient(
-            rgba(255, 255, 255, 0.72),
-            rgba(255, 255, 255, 0.82)
+            rgba(0, 0, 0, 0.30),
+            rgba(0, 0, 0, 0.30)
         ),
-        url('<?= base_url('public/image/bgmain.jpeg') ?>')
+        url('<?= base_url('image/bgmain.jpeg') ?>')
         center center / cover no-repeat fixed;
 
     color: var(--pos-text);
@@ -70,6 +71,7 @@ body {
     font-size: 0.925rem;
     min-height: 100vh;
 }
+
 
 main {
     min-height: calc(100vh - 100px);
