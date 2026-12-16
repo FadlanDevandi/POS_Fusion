@@ -38,7 +38,7 @@
             padding: 24px;
             background:
                 linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-                url('<?= base_url('images/bg-login.jpg') ?>') center 55% / cover no-repeat fixed,
+                url('<?= base_url('public/image/bglogin.jpeg') ?>') center 55% / cover no-repeat fixed,
                 #171717;
         }
 
