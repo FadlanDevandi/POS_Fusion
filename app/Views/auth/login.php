@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -38,9 +37,9 @@
             justify-content: center;
             padding: 24px;
             background:
-                radial-gradient(circle at 10% 10%, #EAEAEA, transparent 40%),
-                radial-gradient(circle at 90% 90%, #EEEEEE, transparent 35%),
-                #F5F5F5;
+                linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                url('<?= base_url('images/bg-login.jpg') ?>') center 55% / cover no-repeat fixed,
+                #171717;
         }
 
         .login-card {
