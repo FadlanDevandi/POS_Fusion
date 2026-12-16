@@ -1,0 +1,40 @@
+
+services:
+  app:
+    build: .
+    container_name: pos-fusion-app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      CI_ENVIRONMENT: production
+      app.baseURL: http://localhost:8080/
+      database.default.hostname: db
+      database.default.database: pos_fusion
+      database.default.username: pos_user
+      database.default.password: pos_password_4424456
+      database.default.DBDriver: MySQLi
+      database.default.port: 3306
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: pos-fusion-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: pos_fusion
+      MYSQL_USER: pos_user
+      MYSQL_PASSWORD: pos_password_4424456
+      MYSQL_ROOT_PASSWORD: pos_password_4424456
+    volumes:
+      - pos_fusion_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password_ganti"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pos_fusion_data:
