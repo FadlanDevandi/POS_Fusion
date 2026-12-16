@@ -57,7 +57,14 @@ $isMenuActive = static function (string $targetSeg1, ?string $targetSeg2 = null)
 }
 
 body {
-    background: var(--pos-bg);
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.72),
+            rgba(255, 255, 255, 0.82)
+        ),
+        url('<?= base_url('image/bgmain.jpeg') ?>')
+        center center / cover no-repeat fixed;
+
     color: var(--pos-text);
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 0.925rem;
