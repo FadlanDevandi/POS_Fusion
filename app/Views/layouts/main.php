@@ -1,3 +1,4 @@
+
 <?php
 $path = trim(service('uri')->getPath(), '/');
 $segments = $path === '' ? [] : explode('/', $path);
@@ -10,6 +11,7 @@ $seg1 = $segments[0] ?? 'dashboard';
 $seg2 = $segments[1] ?? '';
 
 $peran = (string) session()->get('peran');
+
 $namaUser = (string) (
     session()->get('nama_lengkap')
     ?: session()->get('nama_pengguna')
@@ -31,6 +33,7 @@ $isMenuActive = static function (
     return true;
 };
 ?>
+
 <!doctype html>
 <html lang="id">
 <head>
@@ -43,22 +46,17 @@ $isMenuActive = static function (
 
     <style>
     :root {
-        --pos-bg: #F5F5F5;
-        --pos-surface: #FFFFFF;
-
-        --pos-nav: #171717;
-        --pos-nav-light: #262626;
+        --pos-black: #171717;
+        --pos-dark: #262626;
+        --pos-gray: #525252;
+        --pos-muted: #737373;
+        --pos-white: #ffffff;
+        --pos-border: #e5e5e5;
 
         --pos-primary: #404040;
         --pos-primary-dark: #262626;
-        --pos-primary-soft: #E5E5E5;
 
-        --pos-accent: #A3A3A3;
-        --pos-text: #171717;
-        --pos-muted: #737373;
-
-        --pos-border: #E5E5E5;
-        --pos-shadow: 0 3px 12px rgba(0,0,0,.08);
+        --pos-shadow: 0 5px 18px rgba(0,0,0,.13);
     }
 
     * {
@@ -71,18 +69,31 @@ $isMenuActive = static function (
 
     body {
         min-height: 100vh;
-        color: var(--pos-text);
+        margin: 0;
+        color: var(--pos-black);
         font-family: "Segoe UI", Arial, sans-serif;
         font-size: .925rem;
+        background: #171717;
+    }
 
-        /* BACKGROUND HITAM 50% */
-        background:
+    /* BACKGROUND IMAGE */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+
+        background-image:
             linear-gradient(
-                rgba(0, 0, 0, 0.50),
-                rgba(0, 0, 0, 0.50)
+                rgba(0, 0, 0, .50),
+                rgba(0, 0, 0, .50)
             ),
-            url('<?= base_url('image/bgmain.jpeg') ?>')
-            center center / cover no-repeat fixed;
+            url("<?= base_url('image/bgmain.jpeg') ?>");
+
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
     }
 
     main {
@@ -91,17 +102,13 @@ $isMenuActive = static function (
 
     /* NAVBAR */
     .navbar-pos {
-        background: linear-gradient(
-            110deg,
-            var(--pos-nav),
-            var(--pos-nav-light)
-        );
-
-        border-bottom: 1px solid rgba(255,255,255,.08);
+        background: rgba(23, 23, 23, .97);
+        border-bottom: 1px solid rgba(255,255,255,.10);
         box-shadow: 0 4px 18px rgba(0,0,0,.25);
     }
 
     .navbar-pos .navbar-brand {
+        color: #fff;
         letter-spacing: .2px;
         font-size: 1.15rem;
     }
@@ -110,7 +117,7 @@ $isMenuActive = static function (
         width: 9px;
         height: 9px;
         border-radius: 50%;
-        background: var(--pos-accent);
+        background: #a3a3a3;
         display: inline-block;
     }
 
@@ -125,14 +132,14 @@ $isMenuActive = static function (
 
     .navbar-pos .nav-link:hover {
         color: #fff;
-        background: rgba(255,255,255,.1);
+        background: rgba(255,255,255,.12);
     }
 
     .navbar-pos .nav-link.active {
         color: #171717;
         background: #fff;
         font-weight: 700;
-        box-shadow: 0 2px 8px rgba(0,0,0,.1);
+        box-shadow: 0 2px 8px rgba(0,0,0,.15);
     }
 
     .navbar-pos .navbar-toggler {
@@ -143,39 +150,16 @@ $isMenuActive = static function (
         box-shadow: 0 0 0 .2rem rgba(255,255,255,.15);
     }
 
-    /* PEMBUNGKUS SELURUH KONTEN */
-    .main-content {
-        background: rgba(255,255,255,.94);
-        padding: 22px;
-        border-radius: 16px;
-        border: 1px solid rgba(255,255,255,.75);
-        box-shadow: 0 8px 28px rgba(0,0,0,.20);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-    }
-
-    /* DASHBOARD HEADER */
-    .dashboard-header {
-        background: #FFFFFF;
-        padding: 16px 20px;
-        border-radius: 12px;
-        margin-bottom: 18px;
-        border: 1px solid #E5E5E5;
-        box-shadow: 0 3px 12px rgba(0,0,0,.08);
-    }
-
-    .dashboard-header h1,
-    .dashboard-header h2,
-    .dashboard-header h3,
-    .dashboard-header h4,
-    .dashboard-header p {
-        color: #171717;
+    /* USER NAVBAR */
+    .navbar-pos .user-info {
+        color: rgba(255,255,255,.8);
+        font-size: .82rem;
     }
 
     /* CARD */
     .card {
-        background: #FFFFFF;
-        border: 1px solid var(--pos-border) !important;
+        background: #fff;
+        border: 1px solid rgba(255,255,255,.8) !important;
         border-radius: 14px;
         box-shadow: var(--pos-shadow) !important;
         overflow: hidden;
@@ -186,7 +170,7 @@ $isMenuActive = static function (
         border-bottom: 1px solid var(--pos-border);
         padding: 1rem 1.2rem;
         font-weight: 600;
-        color: var(--pos-text);
+        color: var(--pos-black);
     }
 
     .card-body {
@@ -194,8 +178,29 @@ $isMenuActive = static function (
     }
 
     .card-footer {
-        background: #FAFAFA;
+        background: #fafafa;
         border-top: 1px solid var(--pos-border);
+    }
+
+    /* DASHBOARD HEADER */
+    .dashboard-header {
+        color: #fff;
+        background: rgba(23,23,23,.78);
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 18px;
+        box-shadow: 0 5px 18px rgba(0,0,0,.15);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .dashboard-header h1,
+    .dashboard-header h2,
+    .dashboard-header h3,
+    .dashboard-header h4,
+    .dashboard-header p {
+        color: #fff;
     }
 
     /* BUTTON */
@@ -220,14 +225,14 @@ $isMenuActive = static function (
     }
 
     .btn-warning {
-        background: var(--pos-accent);
-        border-color: var(--pos-accent);
-        color: #262626;
+        background: #a3a3a3;
+        border-color: #a3a3a3;
+        color: #171717;
     }
 
     .btn-warning:hover {
-        background: #8A8A8A;
-        border-color: #8A8A8A;
+        background: #737373;
+        border-color: #737373;
         color: #fff;
     }
 
@@ -244,7 +249,7 @@ $isMenuActive = static function (
 
     /* TABLE */
     .table {
-        color: var(--pos-text);
+        color: var(--pos-black);
         vertical-align: middle;
         margin-bottom: 0;
     }
@@ -254,7 +259,7 @@ $isMenuActive = static function (
         text-transform: uppercase;
         letter-spacing: .04em;
         color: var(--pos-muted);
-        background: #F5F5F5;
+        background: #f5f5f5;
         border-bottom: 1px solid var(--pos-border);
         padding: .9rem .85rem;
         white-space: nowrap;
@@ -266,16 +271,16 @@ $isMenuActive = static function (
     }
 
     .table tbody tr:hover {
-        background: #F7F7F7;
+        background: #f7f7f7;
     }
 
     /* FORM */
     .form-control,
     .form-select {
-        border: 1px solid #DCDCDC;
+        border: 1px solid #dcdcdc;
         border-radius: 8px;
         padding: .65rem .85rem;
-        color: var(--pos-text);
+        color: var(--pos-black);
         background-color: #fff;
     }
 
@@ -286,14 +291,14 @@ $isMenuActive = static function (
     }
 
     .form-label {
-        color: var(--pos-text);
+        color: var(--pos-black);
         font-weight: 600;
         margin-bottom: .45rem;
     }
 
     .input-group-text {
-        background: #F5F5F5;
-        border-color: #DCDCDC;
+        background: #f5f5f5;
+        border-color: #dcdcdc;
         color: var(--pos-muted);
     }
 
@@ -303,13 +308,13 @@ $isMenuActive = static function (
     }
 
     .badge.bg-warning {
-        background: #FDE8C8 !important;
-        color: #86520F !important;
+        background: #fde8c8 !important;
+        color: #86520f !important;
     }
 
     .badge.bg-danger {
-        background: #FCE8EC !important;
-        color: #B52E49 !important;
+        background: #fce8ec !important;
+        color: #b52e49 !important;
     }
 
     /* ALERT */
@@ -321,10 +326,6 @@ $isMenuActive = static function (
     /* LINKS */
     a {
         transition: color .2s ease;
-    }
-
-    a:not(.btn):hover {
-        color: var(--pos-primary-dark);
     }
 
     /* TABLE RESPONSIVE */
@@ -347,28 +348,21 @@ $isMenuActive = static function (
             padding-bottom: .8rem;
         }
 
-        .navbar-pos .d-flex.align-items-center {
+        .navbar-pos .user-info {
             padding-top: .8rem;
             border-top: 1px solid rgba(255,255,255,.12);
         }
     }
 
-    /* ANDROID / MOBILE */
+    /* MOBILE */
     @media (max-width: 767.98px) {
         body {
             font-size: .875rem;
-            background-attachment: scroll;
-            background-position: center center;
         }
 
         main.container-fluid {
             padding-left: 12px !important;
             padding-right: 12px !important;
-        }
-
-        .main-content {
-            padding: 13px;
-            border-radius: 12px;
         }
 
         .navbar-pos .navbar-brand {
@@ -383,7 +377,7 @@ $isMenuActive = static function (
             padding: 10px 12px;
         }
 
-        .navbar-pos .d-flex.align-items-center {
+        .navbar-pos .user-info {
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -391,7 +385,6 @@ $isMenuActive = static function (
         .dashboard-header {
             padding: 13px;
             margin-bottom: 14px;
-            border-radius: 10px;
         }
 
         .card {
@@ -407,10 +400,6 @@ $isMenuActive = static function (
             min-width: 600px;
         }
 
-        .table-responsive {
-            overflow-x: auto;
-        }
-
         .btn {
             font-size: .8rem;
         }
@@ -418,6 +407,10 @@ $isMenuActive = static function (
         .form-control,
         .form-select {
             font-size: 16px;
+        }
+
+        body::before {
+            background-attachment: scroll;
         }
     }
 
@@ -432,16 +425,8 @@ $isMenuActive = static function (
             margin-bottom: 12px !important;
         }
 
-        .main-content {
-            padding: 10px;
-        }
-
         .card-body {
             padding: 10px;
-        }
-
-        .dashboard-header {
-            padding: 12px;
         }
     }
 
@@ -452,15 +437,9 @@ $isMenuActive = static function (
             display: none !important;
         }
 
-        body {
+        body,
+        body::before {
             background: #fff !important;
-        }
-
-        .main-content {
-            background: #fff !important;
-            box-shadow: none !important;
-            border: none !important;
-            padding: 0;
         }
 
         .card {
@@ -595,9 +574,9 @@ $isMenuActive = static function (
 
             </ul>
 
-            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0 user-info">
 
-                <span class="text-light small opacity-75">
+                <span>
                     <?= esc($namaUser) ?>
                     <strong class="text-white">(<?= esc($peran) ?>)</strong>
                 </span>
@@ -613,11 +592,7 @@ $isMenuActive = static function (
 </nav>
 
 <main class="container-fluid px-3 px-lg-4 pb-5">
-
-    <div class="main-content">
-        <?= $this->renderSection('content') ?>
-    </div>
-
+    <?= $this->renderSection('content') ?>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

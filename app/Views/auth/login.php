@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -27,10 +28,10 @@
             margin: 0;
             font-family: 'Segoe UI', Arial, sans-serif;
             color: var(--black);
-            background: var(--background);
+            background: #171717;
         }
 
-        
+        /* BACKGROUND LOGIN */
         .login-page {
             min-height: 100vh;
             display: flex;
@@ -39,19 +40,20 @@
             padding: 24px;
 
             background-image:
-            linear-gradient(
-            rgba(0, 0, 0, 0.15),
-            rgba(0, 0, 0, 0.25)
-        ),
-            url('<?= base_url('image/bglogin.jpeg') ?>');
+                linear-gradient(
+                    rgba(0, 0, 0, 0.15),
+                    rgba(0, 0, 0, 0.25)
+                ),
+                url('<?= base_url('image/bglogin.jpeg') ?>');
 
-            background-size: cover;
+            /* Seluruh gambar terlihat tanpa terpotong */
+            background-size: contain;
+            background-position: center center;
             background-repeat: no-repeat;
-            background-attachment: fixed;
-             background-color: #171717;
+            background-color: #171717;
         }
 
-
+        /* LOGIN CARD */
         .login-card {
             width: 100%;
             max-width: 420px;
@@ -166,7 +168,7 @@
             padding-right: 5px;
         }
 
-        /* Teks asli dibuat transparan, caret tetap terlihat */
+        /* PASSWORD INPUT */
         .password-input {
             color: transparent !important;
             caret-color: var(--black);
@@ -180,7 +182,7 @@
             -webkit-text-fill-color: var(--gray-light);
         }
 
-        /* Lapisan tampilan password */
+        /* PASSWORD DISPLAY */
         .password-display {
             position: absolute;
             z-index: 1;
@@ -204,15 +206,12 @@
             flex: 0 0 auto;
         }
 
-        .password-display .masked {
-            color: var(--black);
-        }
-
+        .password-display .masked,
         .password-display .visible-char {
             color: var(--black);
         }
 
-        /* TOMBOL MATA */
+        /* TOGGLE PASSWORD */
         .toggle-password {
             position: relative;
             z-index: 3;
@@ -289,6 +288,7 @@
         @media (max-width: 480px) {
             .login-page {
                 padding: 18px;
+                background-attachment: scroll;
             }
 
             .login-card {
@@ -552,7 +552,7 @@ document.addEventListener('DOMContentLoaded', function () {
         hidePassword();
     });
 
-    // Kondisi awal
+    // KONDISI AWAL
     passwordInput.type = 'password';
     hidePassword();
 });
