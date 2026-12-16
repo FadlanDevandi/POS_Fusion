@@ -1,14 +1,10 @@
-
 services:
   app:
     build: .
-    container_name: pos-fusion-app
     restart: unless-stopped
-    ports:
-      - "8081:80"
     environment:
       CI_ENVIRONMENT: production
-      app.baseURL: http://localhost:8081/
+      app.baseURL: ${APP_BASE_URL}
       database.default.hostname: db
       database.default.database: pos_fusion
       database.default.username: pos_user
@@ -18,10 +14,12 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - internal-net
+      - proxy-net
 
   db:
     image: mysql:8.0
-    container_name: pos-fusion-db
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: pos_fusion
@@ -31,10 +29,29 @@ services:
     volumes:
       - pos_fusion_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password_ganti"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
       interval: 10s
       timeout: 5s
       retries: 10
+    networks:
+      - internal-net
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      UPLOAD_LIMIT: 128M
+    depends_on:
+      - db
+    networks:
+      - internal-net
+      - proxy-net
 
 volumes:
   pos_fusion_data:
+
+networks:
+  internal-net:
+  proxy-net:
+    external: true
