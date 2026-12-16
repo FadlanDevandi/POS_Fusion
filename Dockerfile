@@ -1,4 +1,3 @@
-
 FROM php:8.2-apache
 
 # Install kebutuhan PHP dan Composer dependencies
@@ -28,6 +27,9 @@ RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
     /etc/apache2/sites-available/*.conf \
     && sed -ri 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' \
     /etc/apache2/apache2.conf
+
+# Izinkan .htaccess (agar URL seperti /login jalan)
+RUN sed -ri 's!AllowOverride None!AllowOverride All!g' /etc/apache2/apache2.conf
 
 WORKDIR /var/www/html
 
