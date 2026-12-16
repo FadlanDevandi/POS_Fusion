@@ -5,10 +5,10 @@ services:
     container_name: pos-fusion-app
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8081:80"
     environment:
       CI_ENVIRONMENT: production
-      app.baseURL: http://localhost:8080/
+      app.baseURL: http://localhost:8081/
       database.default.hostname: db
       database.default.database: pos_fusion
       database.default.username: pos_user
