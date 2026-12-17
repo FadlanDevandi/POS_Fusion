@@ -27,6 +27,7 @@ services:
       MYSQL_USER: pos_user
       MYSQL_PASSWORD: pos_password_4424456
       MYSQL_ROOT_PASSWORD: pos_password_4424456
+      TZ: Asia/Jakarta
     volumes:
       - pos_fusion_data:/var/lib/mysql
     healthcheck:
